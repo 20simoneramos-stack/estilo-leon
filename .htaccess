@@ -1,0 +1,16 @@
+# Estilo León — configuración de Apache (XAMPP y hosting compartido)
+# Todas las peticiones de la tienda pasan por public/index.php.
+
+Options -Indexes
+DirectoryIndex public/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Las carpetas internas (app, config, database) nunca se sirven por HTTP.
+    RewriteRule ^(app|config|database|vendor)/ - [F,L]
+
+    # Nada de .git ni archivos de control de versiones.
+    RewriteRule ^\.git(/|$) - [F,L]
+    RewriteRule ^\.gitignore$ - [F,L]
+</IfModule>

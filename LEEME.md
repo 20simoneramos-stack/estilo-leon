@@ -94,8 +94,11 @@ aparecen aquí para la demostración. También puedes registrar clientes nuevos 
 
 ```
 tienda_ropa/
-├─ config/config.php               Configuración (BASE, DB), helper h(), CSRF y flash
-├─ database/esquema.sql            BD completa + datos de ejemplo
+├─ .htaccess                       Apache: índice público y bloqueo de carpetas internas
+├─ config/config.php               Configuración (BASE automática, DB), helper h(), CSRF y flash
+├─ config/config.local.php         Opcional: credenciales del hosting (no se sube a Git)
+├─ database/esquema.sql            BD completa + datos de ejemplo (XAMPP)
+├─ database/esquema_hosting.sql    Mismas tablas y datos, sin CREATE DATABASE (hosting)
 ├─ esquema.sql                     Copia del esquema (por si miras la raíz)
 ├─ public/
 │  ├─ index.php                    Front controller: ?c=controlador&a=accion
@@ -191,7 +194,8 @@ tienda_ropa/
 | API productos | `/tienda_ropa/api/productos.php` |
 | API pedidos (login) | `/tienda_ropa/api/pedidos.php` |
 
-Todas las URL relativas van precedidas de `http://localhost/tienda_ropa/public/index.php`.
+Todas las URL relativas van precedidas de `http://localhost/tienda_ropa/public/index.php`
+o de `/public/index.php` cuando el proyecto está en la raíz de un dominio (ver apartado 7).
 
 ### Web services (JSON)
 
@@ -285,9 +289,51 @@ Con sesión de cliente devuelve solo los suyos; con sesión de admin devuelve to
 
 ---
 
-## 7. Pendiente (lo hacen ustedes)
+## 7. Despliegue en un hosting externo (InfinityFree u otro con PHP + MySQL)
 
-- Despliegue en hosting externo con **HTTPS** y ajuste de credenciales de BD en
-  `config/config.php` (ahora mismo están pensadas para XAMPP: `root` sin contraseña).
-- Pasarela de pago real, correos de confirmación y diagramas UML (clases, casos de uso,
-  entidad-relación y navegación), que se entregarán aparte en la presentación.
+La aplicación detecta sola su carpeta y su URL, así que el mismo código corre en
+`http://localhost/tienda_ropa/public/index.php` y en un dominio propio sin tocar nada.
+
+1. **Sube los archivos** por FTP a la carpeta pública del hosting (`htdocs/`). Mantén la
+   estructura: `app/`, `config/`, `database/`, `public/`, `api/`, `.htaccess`.
+2. **Crea la base de datos** en el panel del hosting. Anota estos cuatro datos:
+   servidor MySQL, nombre de la base, usuario y contraseña.
+3. **Importa `database/esquema_hosting.sql`** desde phpMyAdmin (pestaña *Importar*).
+   Ese archivo no crea la base porque el hosting ya la creó y con otro nombre.
+4. **Crea `config/config.local.php`** con tus credenciales (este archivo no se sube a Git):
+
+   ```php
+   <?php
+   define('DB_HOST', 'sqlXXX.infinityfree.com');
+   define('DB_NOMBRE', 'if0_XXXXXXX_tienda_ropa');
+   define('DB_USUARIO', 'if0_XXXXXXX');
+   define('DB_CLAVE', 'tu_contraseña');
+   ```
+
+5. Abre el dominio. La portada queda en `https://tudominio/` y el front controller en
+   `https://tudominio/public/index.php`; las dos rutas funcionan.
+6. **Comprueba:** portada con productos, login de cliente, agregar al carrito y confirmar
+   un pedido de prueba, y que `/app/`, `/config/` y `/database/` respondan **403**.
+
+> Las contraseñas de ejemplo del SQL (`admin123`, `cliente123`) son solo para la
+> demostración: si el sitio queda público, cámbialas desde el panel de administración
+> o con un `UPDATE usuarios SET password_hash = ...` generado por `password_hash()`.
+
+> Si el hosting no permite `.htaccess`, borra esos archivos; la tienda sigue funcionando,
+> solo se pierde el bloqueo de carpetas internas y el índice automático.
+
+---
+
+## 8. Entregables complementarios
+
+- `Diagramas_UML_Estilo_Leon.pdf`: diagrama de clases, casos de uso y secuencia.
+- `Reporte_Tecnico_Estilo_Leon.pdf`: documentación técnica con capturas reales.
+- `Presentacion_Estilo_Leon.pdf`: presentación de 10 diapositivas.
+
+---
+
+## 9. Alcance
+
+- Pasarela de pago real y correos de confirmación quedan fuera del alcance del curso.
+- Los diagramas UML y el reporte viven fuera del repositorio (solo se sube el código,
+  el `LEEME.md` y los `.sql`).
