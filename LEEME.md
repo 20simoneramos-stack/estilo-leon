@@ -318,7 +318,8 @@ servidor vive en `config/config.local.php`, que está excluido de Git.
 5. Abre el dominio. La portada queda en `https://tudominio/` y el front controller en
    `https://tudominio/public/index.php`; las dos rutas funcionan.
 6. **Comprueba:** portada con productos, login de cliente, agregar al carrito y confirmar
-   un pedido de prueba, y que `/app/`, `/config/` y `/database/` respondan **403**.
+   un pedido de prueba, y que `/app/`, `/config/` y `/database/` queden bloqueadas (403 en
+   local; en InfinityFree el proxy responde 500/502), nunca con el código visible.
 
 > Las contraseñas de ejemplo del SQL (`admin123`, `cliente123`) son solo para la
 > demostración: si el sitio queda público, cámbialas desde el panel de administración
