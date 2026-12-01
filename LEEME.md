@@ -294,6 +294,11 @@ Con sesión de cliente devuelve solo los suyos; con sesión de admin devuelve to
 La aplicación detecta sola su carpeta y su URL, así que el mismo código corre en
 `http://localhost/tienda_ropa/public/index.php` y en un dominio propio sin tocar nada.
 
+**Sitio en producción:** <https://estiloleon.infinityfreeapp.com/>  
+**Repositorio:** <https://github.com/20simoneramos-stack/estilo-leon>  
+Hosting: InfinityFree (PHP 8.4 + MySQL), base `if0_43578633_tienda`. La configuración del
+servidor vive en `config/config.local.php`, que está excluido de Git.
+
 1. **Sube los archivos** por FTP a la carpeta pública del hosting (`htdocs/`). Mantén la
    estructura: `app/`, `config/`, `database/`, `public/`, `api/`, `.htaccess`.
 2. **Crea la base de datos** en el panel del hosting. Anota estos cuatro datos:
